@@ -35,3 +35,6 @@ References:
 The shared CSS and theme manager provide Accessible Laboratory, Accessible Engineering, High-Contrast Classroom and Monochrome. Core/insulation are differentiated by fill versus hatch; heat flow by arrows; graph series by distinct line styles, letters C/B and circle/square markers; resistance fractions by hatching, text and percentages. Plotted values are available in an expandable table. The full model samples are only disclosed when the existing full-curve condition is met.
 
 Source-level verification: 30 token-pair checks per theme, numerical regression across 480 operating points and four mission optima, syntax checks, theme storage mock, canvas and challenge-gating mock. Full browser simulation, keyboard/screen-reader audit and Moodle integration testing are still pending.
+
+## V0.4 geometry preview
+The preview uses live geometric dimensions, explicit tested/proposed thickness labels and a dashed previous outer-radius outline. The pending state is conveyed in text, not hue. Thermal arrows are withheld during an uncommitted trial; all thermal results remain linked to the last tested design.

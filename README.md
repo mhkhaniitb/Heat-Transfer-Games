@@ -1,4 +1,4 @@
-# Heat Transfer Games — interface release 0.3
+# Heat Transfer Games — interface release 0.4
 
 This is a drop-in update of the supplied GitHub Pages archive. The original game path, catalogue anchors, SCORM archive name and simulation/assessment version (0.1) are retained. Existing compatible local progress and JSON exports use the original keys and schemas.
 
@@ -16,6 +16,9 @@ Back up or branch the existing repository. Copy the extracted files and director
 - design/themes.js: appearance selection and persistence, independent of game state.
 - tools/sync_design.py: regenerates the inline copies in index.html, games/*.html and SCORM ZIP index.html. Run with Python 3 after changing the design files. Future HTML games must include the markers and the theme picker convention used by HT-G01. The HTML is the distributable artifact, not an external dependency.
 - Individual games retain their own layout, calculations, learning logic and canvas visuals. The interface changes appearance, not the physics or challenge rules.
+
+## Challenge geometry preview (0.4)
+The proposed thickness, outer radius and volume now update immediately. During a pending trial, the dashed ring shows the last tested outer radius using the same scale; heat-flow arrows are hidden. Heat loss, temperatures, resistance, plotted data and assessment remain based on the last committed experiment. The first prescribed trial in missions 1 and 3 remains intentionally locked. The same behavior is included in the standalone and SCORM releases. Run `node tools/check_preview.cjs` for the source-level interaction regression.
 
 ## Accessibility standard
 See ACCESSIBILITY.md for the shared development rules and release checklist. Run python tools/check_accessibility.py after changing palette tokens.

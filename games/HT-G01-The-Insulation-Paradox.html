@@ -158,6 +158,17 @@ body.catalogue .hero .cta{border-color:var(--header-text)}
 .chart-key.breakeven::after{border:0;height:2px;background:repeating-linear-gradient(90deg,var(--breakeven) 0 9px,transparent 9px 13px)}
 body.game .mode-switch button.active{border-color:var(--action)}
 body.game .choice span{min-height:38px}
+/* A draft is a geometric preview, not a new experiment. */
+body.game .design-comparison{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 12px}
+body.game .design-comparison>div{padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--subtle)}
+body.game .design-comparison span{font-size:12px;color:var(--muted);display:block}
+body.game .design-comparison strong{font-size:18px;font-variant-numeric:tabular-nums;display:block}
+body.game .design-comparison.is-pending>div:nth-child(2){border:2px solid var(--boundary);padding:7px 9px}
+body.game .design-comparison p{grid-column:1/-1;font-weight:600;font-size:12px;color:var(--ink);margin:0}
+body.game .design-comparison.is-pending p{border-left:3px dashed var(--amber);padding-left:8px}
+body.game .response-context{font-size:12px;color:var(--muted);margin:0 0 10px;line-height:1.4}
+body.game .temp-label{margin-top:12px;font-weight:650}
+body.game .previous-outline{width:15px;height:15px;border:2px dashed var(--point);border-radius:50%;display:inline-block}
 </style>
 <script data-shared-design="themes.js">
 /* Shared appearance preferences; independent of game progress and assessment. */
@@ -191,7 +202,7 @@ body.game .choice span{min-height:38px}
 </script>
 </head>
 <body class="game">
-<header class="top"><div class="topinner"><div class="brand">Heat Transfer Engineering Games <span>HT-G01 · Steady-State Conduction · Interface V0.3</span></div><div class="topactions"><label class="theme-control" for="themePicker">Appearance <select id="themePicker"><option value="laboratory">Accessible Laboratory</option><option value="engineering">Accessible Engineering</option><option value="classroom">High-Contrast Classroom</option><option value="monochrome">Monochrome</option></select></label><button id="exportBtn">Export record</button><button id="importBtn">Import record</button><button id="helpBtn">How to play</button><button id="resetBtn">Reset game</button><input type="file" accept=".json,application/json" id="importFile" hidden></div></div></header>
+<header class="top"><div class="topinner"><div class="brand">Heat Transfer Engineering Games <span>HT-G01 · Steady-State Conduction · Interface V0.4</span></div><div class="topactions"><label class="theme-control" for="themePicker">Appearance <select id="themePicker"><option value="laboratory">Accessible Laboratory</option><option value="engineering">Accessible Engineering</option><option value="classroom">High-Contrast Classroom</option><option value="monochrome">Monochrome</option></select></label><button id="exportBtn">Export record</button><button id="importBtn">Import record</button><button id="helpBtn">How to play</button><button id="resetBtn">Reset game</button><input type="file" accept=".json,application/json" id="importFile" hidden></div></div></header>
 <main class="shell">
 <section class="hero"><div><div class="eyebrow">Thermal engineering laboratory</div><h1>The Insulation Paradox</h1><p class="subtitle">Make a prediction. Test the physics. Design a better thermal system.</p></div><div class="mode-switch" role="group" aria-label="Game mode"><button id="challengeTab" class="active">Challenge</button><button id="exploreTab">Explore</button></div></section>
 <div id="storageNotice" class="notice" hidden>Browser storage is unavailable. Export your record before closing this page.</div>
@@ -199,8 +210,8 @@ body.game .choice span{min-height:38px}
 <section id="brief" class="brief"></section>
 <section class="work">
 <article class="panel controls"><div class="panelhead"><h2>Design controls</h2><span id="controlBadge" class="badge">Proposed</span></div><div id="controls"></div><div class="statusbar"><button id="resetStep" class="small ghost">Reset mission</button><span class="progress" id="attemptCount"></span></div></article>
-<article class="panel"><div class="panelhead"><h2>Thermal system</h2><span id="viewBadge" class="badge blue">Tested design</span></div><div class="diagram-wrap"><canvas id="diagram" role="img" aria-label="Cross-sectional diagram of the tested cylinder, insulation and outward heat transfer"></canvas></div><div class="legend"><span><i class="sw s-hot"></i> Hot cylinder (solid)</span><span><i class="sw s-ins"></i> Coating (hatched)</span><span><i class="sw s-conv" aria-hidden="true">→</i> Outward heat flow</span></div><div id="geometry" class="geom"></div><div id="tempReadout"></div></article>
-<article class="panel response"><div class="panelhead"><h2>System response</h2><span id="responseBadge" class="badge blue">Baseline</span></div><div id="metrics" class="metrow"></div><div class="row between"><h3>Heat loss vs. thickness</h3><small>W/m · mm</small></div><canvas class="chart" id="chart" role="img" aria-describedby="chartLegend markerInfo" aria-label="Heat loss versus insulation thickness"></canvas><div id="chartLegend" class="legend"></div><div id="markerInfo" class="smalltext" style="margin-top:8px"></div><details class="data-details"><summary>View plotted values as a table</summary><div id="plotData"></div></details><hr><div class="row between"><h3>Thermal resistances</h3><small>m·K/W</small></div><div id="resistance" class="res"></div><div id="responseNote" class="resultnote"></div></article>
+<article class="panel"><div class="panelhead"><h2>Thermal system</h2><span id="viewBadge" class="badge blue">Tested design</span></div><div id="designComparison" class="design-comparison" hidden><div><span>Last tested thickness</span><strong id="testedThickness"></strong></div><div><span>Proposed thickness</span><strong id="proposedThickness"></strong></div><p id="previewStatus" role="status"></p></div><div class="diagram-wrap"><canvas id="diagram" role="img" aria-label="Cross-sectional diagram of the tested cylinder, insulation and outward heat transfer"></canvas></div><div class="legend"><span><i class="sw s-hot"></i> Hot cylinder (solid)</span><span><i class="sw s-ins"></i> Coating (hatched)</span><span id="flowLegend"><i class="sw s-conv" aria-hidden="true">→</i> Outward heat flow</span><span id="previousOutline" hidden><i class="previous-outline" aria-hidden="true"></i> Previous outer radius (dashed)</span></div><div id="geometry" class="geom"></div><div id="temperatureLabel" class="smalltext temp-label"></div><div id="tempReadout"></div></article>
+<article class="panel response"><div class="panelhead"><h2>System response</h2><span id="responseBadge" class="badge blue">Baseline</span></div><p id="responseContext" class="response-context"></p><div id="metrics" class="metrow"></div><div class="row between"><h3>Heat loss vs. thickness</h3><small>W/m · mm</small></div><canvas class="chart" id="chart" role="img" aria-describedby="chartLegend markerInfo" aria-label="Heat loss versus insulation thickness"></canvas><div id="chartLegend" class="legend"></div><div id="markerInfo" class="smalltext" style="margin-top:8px"></div><details class="data-details"><summary>View plotted values as a table</summary><div id="plotData"></div></details><hr><div class="row between"><h3>Thermal resistances</h3><small>m·K/W</small></div><div id="resistance" class="res"></div><div id="responseNote" class="resultnote"></div></article>
 </section>
 <section id="challengeActions" class="predict">
 <article class="panel" id="predictPanel"><h2>Predict &amp; experiment</h2><p id="compareLabel"></p><fieldset style="border:0;margin:0;padding:0"><legend class="smalltext" style="margin-top:8px">Heat loss compared with the last tested design will (±0.1% is similar):</legend><div class="choices" id="choices"><label class="choice"><input type="radio" name="prediction" value="increase"><span>Increase ↑</span></label><label class="choice"><input type="radio" name="prediction" value="decrease"><span>Decrease ↓</span></label><label class="choice"><input type="radio" name="prediction" value="same"><span>Stay similar ≈</span></label></div></fieldset><label for="reason">Why do you expect this change?</label><textarea id="reason" placeholder="Explain your prediction in terms of thermal resistance."></textarea><div class="statusbar"><button id="runBtn" class="primary">Commit &amp; run experiment</button><button id="hintBtn" class="small ghost">Request hint</button></div><div id="runError" class="error" role="alert"></div><div id="hintText" class="hint"></div></article>
@@ -210,7 +221,7 @@ body.game .choice span{min-height:38px}
 <section class="bottom"><article id="logPanel" class="panel"><div class="panelhead"><h2>Experiment record</h2><span id="logCount" class="badge"></span></div><div id="log"></div></article></section>
 <footer class="footer">Educational model · Fixed cylinder surface temperature · Constant k and h · No radiation or end effects. Not an electrical or industrial safety design tool. <span id="saveStatus"></span></footer>
 </main>
-<dialog id="help"><h2>How to play</h2><p>In Challenge, change the proposed thickness or material, predict the direction of heat loss compared with the <strong>last tested design</strong>, and explain your prediction. Commit to reveal the result. Record what you learned and submit an evidence-based final design.</p><p>Explore reveals the full curve immediately. Use it freely, or begin with Challenge for an independent diagnostic. The mission objectives are checked numerically; written reasoning is saved for instructor review.</p><p>Progress is stored locally when browser policy allows. Export a JSON record before closing the page or changing devices. The browser game contains its own answers and is not a secure examination.</p><button id="closeHelp" class="primary">Got it</button></dialog>
+<dialog id="help"><h2>How to play</h2><p>In Challenge, change the proposed thickness or material, predict the direction of heat loss compared with the <strong>last tested design</strong>, and explain your prediction. The proposed geometry updates immediately. Heat flow, temperatures, heat loss and the graph remain at the last tested design; commit to reveal the new result. Record what you learned and submit an evidence-based final design.</p><p>Explore reveals the full curve immediately. Use it freely, or begin with Challenge for an independent diagnostic. The mission objectives are checked numerically; written reasoning is saved for instructor review.</p><p>Progress is stored locally when browser policy allows. Export a JSON record before closing the page or changing devices. The browser game contains its own answers and is not a secure examination.</p><button id="closeHelp" class="primary">Got it</button></dialog>
 <div id="toast" role="status" hidden></div>
 <script>
 'use strict';
@@ -328,11 +339,11 @@ function renderControls(){
  $('controlBadge').textContent=exp?'Live controls':'Proposed design';
  let html=materials.length?selectField('Coating conductivity, k (W/m·K)','material',materials,p.k,materials.map(k=>k.toFixed(2)+' · '+(k===.05?'Low-k model':k===.2?'High-k model':'Model material'))):'';
  if(exp){html+=selectField('Bare cylinder radius (mm)','radius',[2,5,10,20,30],p.r)+selectField('External convection, h (W/m²·K)','convection',[5,10,25,50],p.h)}
- html+='<div class="field"><div class="fieldrow"><label for="thickness">Coating thickness (mm)</label><input id="thickness" type="number" min="0" max="'+max+'" step="1" value="'+p.t+'" '+(locked?'disabled':'')+' aria-label="Coating thickness in millimetres"></div><input type="range" id="thicknessRange" aria-label="Coating thickness slider" min="0" max="'+max+'" step="1" value="'+p.t+'" '+(locked?'disabled':'')+'><div class="rangebound"><span>0 mm</span><span>'+max+' mm</span></div>'+(locked?'<small>First trial: test the specified coating.</small>':'')+'</div>';
+ html+='<div class="field"><div class="fieldrow"><label for="thickness">Coating thickness (mm)</label><input id="thickness" type="number" min="0" max="'+max+'" step="1" value="'+p.t+'" '+(locked?'disabled':'')+' aria-label="Coating thickness in millimetres"></div><input type="range" id="thicknessRange" aria-label="Coating thickness slider" min="0" max="'+max+'" step="1" value="'+p.t+'" '+(locked?'disabled':'')+'><div class="rangebound"><span>0 mm</span><span>'+max+' mm</span></div>'+(locked?'<small>First trial: the specified coating is fixed. Predict and commit this trial before adjusting thickness.</small>':'')+'</div>';
  html+='<hr><h3 style="margin-bottom:8px">Operating conditions</h3><dl class="fixed"><dt>Bare radius</dt><dd id="fixedR">'+p.r+' mm</dd><dt>Surface temperature</dt><dd>'+p.tb+' °C</dd><dt>Ambient temperature</dt><dd>'+p.ta+' °C</dd><dt>Conductivity</dt><dd id="fixedK">'+p.k.toFixed(2)+' W/(m·K)</dd><dt>External convection</dt><dd id="fixedH">'+p.h+' W/(m²·K)</dd></dl>';
  if(!exp&&s.min)html+='<div class="pending">Final design must have at least '+s.min+' mm of coating.</div>';
  $('controls').innerHTML=html;
- function changed(){ $('fixedR').textContent=p.r+' mm';$('fixedK').textContent=p.k.toFixed(2)+' W/(m·K)';$('fixedH').textContent=p.h+' W/(m²·K)'; if(exp)renderOutputs();else{refreshActionLabels();$('runError').textContent='';$('submitError').textContent=''}save()}
+ function changed(){ $('fixedR').textContent=p.r+' mm';$('fixedK').textContent=p.k.toFixed(2)+' W/(m·K)';$('fixedH').textContent=p.h+' W/(m²·K)'; if(exp)renderOutputs();else{renderGeometryPreview();refreshActionLabels();$('runError').textContent='';$('submitError').textContent=''}save()}
  for(const [id,k] of [['material','k'],['radius','r'],['convection','h']])if($(id))$(id).onchange=()=>{p[k]=Number($(id).value);changed()};
  $('thicknessRange').oninput=()=>{p.t=Number($('thicknessRange').value);$('thickness').value=p.t;changed()};
  $('thickness').oninput=()=>{const v=$('thickness').valueAsNumber;if(Number.isInteger(v)&&v>=0&&v<=max){p.t=v;$('thicknessRange').value=v;changed()}};
@@ -343,8 +354,11 @@ function prepareCanvas(id){
  const el=$(id),r=el.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,2),w=Math.max(1,r.width),h=Math.max(1,r.height);
  el.width=Math.round(w*d);el.height=Math.round(h*d);const ctx=el.getContext('2d');ctx.scale(d,d);return {ctx,w,h};
 }
-function drawDiagram(p,c){
- const {ctx,w,h}=prepareCanvas('diagram');const cx=w/2,cy=h/2-4,rad=Math.min(w*.33,h*.34),scale=rad/(p.r+p.t),inner=p.r*scale;
+function drawDiagram(p,c,previous=null){
+ const {ctx,w,h}=prepareCanvas('diagram'),cx=w/2,cy=h/2-4,limit=Math.min(w*.33,h*.34);
+ // Use a common scale for proposed and previous radii while a trial is pending.
+ const scale=limit/Math.max(p.r+p.t,previous?previous.r+previous.t:0),rad=(p.r+p.t)*scale,inner=p.r*scale;
+ const outer=p.r+p.t;
  ctx.clearRect(0,0,w,h);ctx.fillStyle=window.htColor('diagram');ctx.fillRect(0,0,w,h);
  ctx.strokeStyle=window.htColor('graph-grid');ctx.lineWidth=.8;for(let x=10;x<w;x+=20){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke()}for(let y=10;y<h;y+=20){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke()}
  const circle=(radius,fill,stroke)=>{ctx.beginPath();ctx.arc(cx,cy,radius,0,Math.PI*2);if(fill){ctx.fillStyle=fill;ctx.fill()}if(stroke){ctx.lineWidth=1.4;ctx.strokeStyle=stroke;ctx.stroke()}};
@@ -354,9 +368,17 @@ function drawDiagram(p,c){
   ctx.strokeStyle=window.htColor('hatch');ctx.lineWidth=1.6;for(let x=cx-rad*2;x<cx+rad*2;x+=9){ctx.beginPath();ctx.moveTo(x,cy-rad);ctx.lineTo(x+rad*2,cy+rad);ctx.stroke()}ctx.restore()
  }
  circle(inner,window.htColor('core'),window.htColor('diagram-stroke'));
+ if(previous&&previous.r+previous.t!==outer){
+  // Neutral dashed outline indicates the previous geometry, not a thermal result.
+  const rr=(previous.r+previous.t)*scale;ctx.save();ctx.beginPath();ctx.arc(cx,cy,rr,0,Math.PI*2);
+  ctx.strokeStyle=window.htColor('surface');ctx.lineWidth=4;ctx.setLineDash([6,4]);ctx.stroke();
+  ctx.strokeStyle=window.htColor('point');ctx.lineWidth=2;ctx.stroke();ctx.restore();
+ }
+ if(c){
  const arrows=12,al=Math.max(9,Math.min(29,17*c.q/c.q0));
  for(let i=0;i<arrows;i++){const a=(i+.5)*Math.PI*2/arrows,rr=rad+7,x=cx+Math.cos(a)*rr,y=cy+Math.sin(a)*rr,ex=cx+Math.cos(a)*(rr+al),ey=cy+Math.sin(a)*(rr+al);ctx.strokeStyle=window.htColor('air');ctx.fillStyle=window.htColor('air');ctx.lineWidth=1.9;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(ex,ey);ctx.stroke();ctx.beginPath();ctx.moveTo(ex,ey);ctx.lineTo(ex-6*Math.cos(a-.55),ey-6*Math.sin(a-.55));ctx.lineTo(ex-6*Math.cos(a+.55),ey-6*Math.sin(a+.55));ctx.closePath();ctx.fill()}
- ctx.strokeStyle=window.htColor('core-text');ctx.lineWidth=1.8;ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(cx+inner,cy);ctx.stroke();if(p.t>0){ctx.strokeStyle=window.htColor('hatch');ctx.beginPath();ctx.moveTo(cx+inner,cy);ctx.lineTo(cx+rad,cy);ctx.stroke()}ctx.fillStyle=window.htColor('core-text');ctx.beginPath();ctx.arc(cx,cy,2.7,0,2*Math.PI);ctx.fill();ctx.fillStyle=window.htColor('ink');ctx.font='600 12px system-ui';ctx.textAlign='center';ctx.fillText('rₒ = '+fmt(c.outer,0)+' mm',cx,Math.min(h-11,cy+rad+43));ctx.font='11px system-ui';ctx.fillStyle=window.htColor('muted');ctx.fillText('Radial proportions · auto-scaled view',cx,17);
+ }
+ ctx.strokeStyle=window.htColor('core-text');ctx.lineWidth=1.8;ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(cx+inner,cy);ctx.stroke();if(p.t>0){ctx.strokeStyle=window.htColor('hatch');ctx.beginPath();ctx.moveTo(cx+inner,cy);ctx.lineTo(cx+rad,cy);ctx.stroke()}ctx.fillStyle=window.htColor('core-text');ctx.beginPath();ctx.arc(cx,cy,2.7,0,2*Math.PI);ctx.fill();ctx.fillStyle=window.htColor('ink');ctx.font='600 12px system-ui';ctx.textAlign='center';ctx.fillText('rₒ = '+fmt(outer,0)+' mm',cx,Math.min(h-11,cy+Math.max(rad,previous?(previous.r+previous.t)*scale:0)+43));ctx.font='11px system-ui';ctx.fillStyle=window.htColor('muted');ctx.fillText(previous?'Geometry preview · common scale':'Radial proportions · auto-scaled view',cx,17);
 }
 function drawChart(p,c,full){
  const {ctx,w,h}=prepareCanvas('chart'),s=SC[state.active],max=state.mode==='explore'?100:s.max;
@@ -386,10 +408,30 @@ function drawChart(p,c,full){
  if(!full&&!trials.length){ctx.fillStyle=window.htColor('muted');ctx.textAlign='center';ctx.font='12px system-ui';ctx.fillText('Commit a prediction to reveal your first point.',m.l+pw/2,m.t+ph*.54)}
 }
 function fullCurve(){return state.mode==='explore'||!!active().completion}
+function renderGeometryPreview(testedResult=null){
+ const exp=state.mode==='explore',tested=current(),proposed=draft(),pending=!exp&&!same(proposed,tested);
+ const geometry=pending?proposed:tested;
+ // Derive geometry only; never evaluate the uncommitted thermal response.
+ const outer=geometry.r+geometry.t,volume=Math.PI*(outer**2-geometry.r**2);
+ $('viewBadge').textContent=exp?'Live design':pending?'Proposed geometry':active().attempts.length?'Tested design':'Bare reference';
+ $('designComparison').hidden=exp;
+ $('testedThickness').textContent=fmt(tested.t,0)+' mm';
+ $('proposedThickness').textContent=fmt(proposed.t,0)+' mm';
+ const message=pending?'Experiment pending — predict and commit to reveal the response.':'The geometry and displayed response refer to the same design.';
+ if($('previewStatus').textContent!==message)$('previewStatus').textContent=message;
+ $('designComparison').classList.toggle('is-pending',pending);
+ $('flowLegend').hidden=pending;
+ $('previousOutline').hidden=!pending||proposed.r+proposed.t===tested.r+tested.t;
+ $('diagram').setAttribute('aria-label',pending?'Proposed cylinder geometry, '+fmt(geometry.t,0)+' mm coating; thermal response not yet tested.':'Cylinder geometry and outward heat transfer, '+fmt(geometry.t,0)+' mm coating.');
+ $('geometry').innerHTML=[['Outer radius',fmt(outer,0)+' mm'],['Coating thickness',fmt(geometry.t,0)+' mm'],['Coating volume',fmt(volume,1)+' cm³/m'],['Cylinder radius',geometry.r+' mm']].map(([a,b])=>'<div><small>'+a+'</small><strong>'+b+'</strong></div>').join('');
+ $('temperatureLabel').textContent=exp?'Live temperatures':pending?'Temperatures — last tested design':active().attempts.length?'Temperatures — tested design':'Temperatures — bare reference';
+ $('responseContext').textContent=exp?'Live results for the current design.':(pending?'Experiment pending. ':'')+(active().attempts.length?'Showing last tested design: ':'Showing bare reference: ')+fmt(tested.t,0)+' mm · k = '+tested.k.toFixed(2)+' W/(m·K).';
+ drawDiagram(geometry,pending?null:(testedResult||PHYSICS.calc(tested)),pending?tested:null);
+}
 function renderOutputs(){
  const p=current(),c=PHYSICS.calc(p),full=fullCurve(),exp=state.mode==='explore';
- $('viewBadge').textContent=exp?'Live design':'Tested design';$('responseBadge').textContent=exp?'Live':active().attempts.length?'Experiment '+active().attempts.length:'Bare reference';
- $('geometry').innerHTML=[['Outer radius',fmt(c.outer,0)+' mm'],['Coating thickness',fmt(p.t,0)+' mm'],['Coating volume',fmt(c.volume,1)+' cm³/m'],['Cylinder radius',p.r+' mm']].map(([a,b])=>'<div><small>'+a+'</small><strong>'+b+'</strong></div>').join('');
+ renderGeometryPreview(c);
+ $('responseBadge').textContent=exp?'Live':active().attempts.length?'Experiment '+active().attempts.length:'Bare reference';
  $('tempReadout').innerHTML='<div class="temperature"></div><div class="row between"><small>Surface '+p.tb+' °C</small><small>Outer '+fmt(c.surface,1)+' °C</small><small>Air '+p.ta+' °C</small></div>';
  $('metrics').innerHTML='<div class="metric primarymetric"><small>Heat loss</small><strong>'+fmt(c.q)+' <span class="unit">W/m</span></strong><small>Bare reference '+fmt(c.q0)+' W/m</small></div><div class="metric"><small>Change from bare</small><strong style="color:'+(c.pct>0.1?'var(--amber)':c.pct<-.1?'var(--teal)':'var(--ink)')+'">'+(c.pct>0?'+':'')+fmt(c.pct,1)+'<span class="unit">%</span></strong><small>'+ (c.pct>0.1?'Higher heat loss':c.pct<-.1?'Lower heat loss':'Bare condition')+'</small></div>';
  const ins=100*c.ri/(c.ri+c.re);
@@ -408,7 +450,7 @@ function renderOutputs(){
  else $('markerInfo').textContent='Each committed test adds a point. The full model curve and analytical markers are revealed after successful submission.';
  const note=$('responseNote');note.className='resultnote '+(c.pct>.1?'warn':c.pct<-.1?'good':'');
  note.textContent=c.pct>.1?'This tested design rejects more heat than the bare cylinder.':c.pct<-.1?'This tested design rejects less heat than the bare cylinder.':'The current tested design is the bare reference.';
- drawDiagram(p,c);drawChart(p,c,full);
+ drawChart(p,c,full);
 }
 function same(a,b){return ['r','k','h','t','tb','ta'].every(k=>a[k]===b[k])}
 function refreshActionLabels(){

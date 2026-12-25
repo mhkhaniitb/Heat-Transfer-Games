@@ -163,6 +163,17 @@ body.catalogue .hero .cta{border-color:var(--header-text)}
 .chart-key.breakeven::after{border:0;height:2px;background:repeating-linear-gradient(90deg,var(--breakeven) 0 9px,transparent 9px 13px)}
 body.game .mode-switch button.active{border-color:var(--action)}
 body.game .choice span{min-height:38px}
+/* A draft is a geometric preview, not a new experiment. */
+body.game .design-comparison{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 12px}
+body.game .design-comparison>div{padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--subtle)}
+body.game .design-comparison span{font-size:12px;color:var(--muted);display:block}
+body.game .design-comparison strong{font-size:18px;font-variant-numeric:tabular-nums;display:block}
+body.game .design-comparison.is-pending>div:nth-child(2){border:2px solid var(--boundary);padding:7px 9px}
+body.game .design-comparison p{grid-column:1/-1;font-weight:600;font-size:12px;color:var(--ink);margin:0}
+body.game .design-comparison.is-pending p{border-left:3px dashed var(--amber);padding-left:8px}
+body.game .response-context{font-size:12px;color:var(--muted);margin:0 0 10px;line-height:1.4}
+body.game .temp-label{margin-top:12px;font-weight:650}
+body.game .previous-outline{width:15px;height:15px;border:2px dashed var(--point);border-radius:50%;display:inline-block}
 </style>
 <script data-shared-design="themes.js">
 /* Shared appearance preferences; independent of game progress and assessment. */
@@ -206,7 +217,7 @@ body.game .choice span{min-height:38px}
 <div class="section-head"><h2>Play now</h2><p>Browser-based · No account required</p></div>
 <article class="feature">
 <div class="feature-visual"><div style="width:100%;max-width:440px"><canvas id="curve" style="display:block;width:100%;height:240px" role="img" aria-label="Schematic graph: heat loss can rise as coating is added, reach a critical maximum, then fall."></canvas><div style="display:flex;justify-content:center;gap:15px;flex-wrap:wrap;font-size:11px;color:var(--muted)"><span>━━ Heat loss (solid)</span><span>┄┄ Bare-cylinder reference (dashed)</span></div></div></div>
-<div class="feature-copy"><span class="badge"><span class="dot"></span> Playable prototype</span><span class="meta">HT-G01 · V0.3 interface</span>
+<div class="feature-copy"><span class="badge"><span class="dot"></span> Playable prototype</span><span class="meta">HT-G01 · V0.4 interface</span>
 <h3>The Insulation Paradox</h3><p>When can adding thermal insulation increase heat loss? Discover the critical radius, find the break-even thickness, and design coatings for different heat-transfer objectives.</p>
 <div class="features"><span>Steady-state conduction</span><span>Explore mode</span><span>3 missions</span><span>Approx. 40 min</span></div>
 <div class="actions"><a class="cta" href="games/HT-G01-The-Insulation-Paradox.html">Play game <span aria-hidden="true">→</span></a><a class="cta secondary" href="games/HT-G01-The-Insulation-Paradox.html" download>Download HTML</a></div>
@@ -222,7 +233,7 @@ body.game .choice span{min-height:38px}
 <a class="cta secondary" href="scorm/HT-G01-The-Insulation-Paradox-SCORM-1.2.zip" download>Download SCORM 1.2</a>
 </section>
 <section id="about" class="small" style="margin:0 0 26px"><h2 style="font-size:20px;color:var(--ink);margin:0 0 6px">About the project</h2><p style="margin:0;max-width:800px">Heat Transfer Games is a course-independent educational resource for undergraduate engineering learners. The games emphasize prediction, experiment, explanation and redesign. The simulations use simplified physical models for learning, not industrial design or safety certification.</p></section>
-<footer><div class="footer-line"><span>Project lead: Majid Hassan Khan</span><span>Engineering Learning Games · Accessible interface · V0.3</span></div><p style="margin:7px 0 0">Learners' game progress is stored locally by the standalone game; the website does not collect experiment records. Use the export function to share them voluntarily.</p></footer>
+<footer><div class="footer-line"><span>Project lead: Majid Hassan Khan</span><span>Engineering Learning Games · Accessible interface · V0.4</span></div><p style="margin:7px 0 0">Learners' game progress is stored locally by the standalone game; the website does not collect experiment records. Use the export function to share them voluntarily.</p></footer>
 </main>
 <script>
 (function(){
