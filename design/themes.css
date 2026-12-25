@@ -1,0 +1,80 @@
+/* Shared design tokens: use these in future games and virtual laboratories. */
+:root {
+ color-scheme: light;
+ --ink:#18313b;--muted:#536b75;--line:#d9e4e5;--paper:#f3f7f7;
+ --white:#fff;--surface:#fff;--subtle:#edf4f3;--teal:#08776e;
+ --teal2:#e6f5f1;--teal-lite:var(--teal2);--amber:#a65316;--amber2:#fff3e0;
+ --blue:#276b9b;--blue2:#e8f3fc;--red:#a3433c;
+ --header:#16343b;--header-text:#f6fbfa;--header-muted:#b9d1d4;
+ --action:#08776e;--on-action:#fff;--focus:#08776e;--graph-grid:#dce5e7;
+ --graph-axis:#81969d;--diagram:#f4f8f8;--r:16px;
+ --shadow:0 4px 22px #16353b0a;--font:system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+:root[data-theme="engineering"] {
+ color-scheme:dark;
+ --ink:#e5edf6;--muted:#b1c0d1;--line:#34475d;--paper:#101923;
+ --white:#182533;--surface:#182533;--subtle:#203145;--teal:#5adde2;
+ --teal2:#113a43;--amber:#ffbf79;--amber2:#432d1c;--blue:#82caff;
+ --blue2:#203a55;--red:#ffaaa5;--header:#0b141e;--header-text:#e5edf6;
+ --header-muted:#b1c0d1;--action:#59d9dc;--on-action:#102b32;--focus:#8bdeff;
+ --graph-grid:#304359;--graph-axis:#91a7bc;--diagram:#111e2d;--r:8px;
+ --shadow:0 6px 22px #0002;
+}
+:root[data-theme="classroom"] {
+ color-scheme:light;
+ --ink:#202735;--muted:#454e5d;--line:#ccd1d9;--paper:#faf8f3;
+ --white:#fff;--surface:#fff;--subtle:#f0ede5;--teal:#244eb0;
+ --teal2:#e9efff;--amber:#99480c;--amber2:#fff0d8;--blue:#2459b6;
+ --blue2:#e9efff;--red:#9b2525;--header:#233760;--header-text:#fff;
+ --header-muted:#dce5fb;--action:#244eb0;--on-action:#fff;--focus:#244eb0;
+ --graph-grid:#dce0e6;--graph-axis:#6d7788;--diagram:#f7f5ee;--r:12px;
+ --shadow:none;
+}
+html body{background:var(--paper);color:var(--ink);font-family:var(--font)}
+.theme-control{display:flex;gap:7px;align-items:center;white-space:nowrap;font-size:12px;font-weight:650}
+.theme-control select{font:inherit;width:auto;max-width:100%;padding:7px 9px;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px}
+.theme-control select:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+[data-theme="engineering"] .theme-control select{border-color:var(--graph-axis)}
+/* Catalogue */
+body.catalogue header,body.catalogue .feature,body.catalogue .upcoming article{background:var(--surface)}
+body.catalogue .head{flex-wrap:wrap}
+body.catalogue .head nav{align-items:center;flex-wrap:wrap}
+body.catalogue .hero{background:var(--header);color:var(--header-text)}
+body.catalogue .hero p,body.catalogue .hero figure,body.catalogue .kicker{color:var(--header-muted)}
+body.catalogue .feature-visual,body.catalogue .edu{background:var(--subtle);border-color:var(--line)}
+body.catalogue .badge{color:var(--teal);background:var(--teal2)}
+body.catalogue .badge .dot{background:var(--teal)}
+body.catalogue .cta{background:var(--action);color:var(--on-action);border-color:var(--action)}
+body.catalogue .cta:hover{filter:brightness(.92)}
+body.catalogue .cta.secondary{background:var(--surface);color:var(--teal);border-color:var(--line)}
+body.catalogue .hero .cta{background:var(--action);color:var(--on-action);border-color:var(--action)}
+body.catalogue .feature,body.catalogue .upcoming article,body.catalogue .edu{box-shadow:var(--shadow)}
+/* Shared game surfaces */
+body.game header.top{background:var(--header);color:var(--header-text)}
+body.game .brand span{color:var(--header-muted)}
+body.game .topactions button{color:var(--header-text)}
+body.game .panel,body.game .brief,body.game .mode-switch,body.game .missionnav .num,
+body.game dialog,body.game button,body.game input,body.game select,body.game textarea{background:var(--surface);color:var(--ink);border-color:var(--line)}
+body.game .topactions button{background:transparent;border-color:var(--graph-axis);color:var(--header-text)}
+body.game .topactions .theme-control{color:var(--header-text)}
+body.game .primary,body.game .dark,body.game .mode-switch button.active{background:var(--action);border-color:var(--action);color:var(--on-action)}
+body.game .missionnav.active,body.game .phase button.active{background:var(--teal2);border-color:var(--teal)}
+body.game .missionnav .num,body.game .phase button.active{color:var(--teal)}
+body.game .target,body.game .geom div,body.game .resultnote,body.game .pending,body.game .feedback,body.game .badge,body.game .log th{background:var(--subtle)}
+body.game .badge.blue{background:var(--blue2);color:var(--blue)}
+body.game .badge.good,body.game .resultnote.good,body.game .feedback.good,body.game .completed{background:var(--teal2);color:var(--teal)}
+body.game .badge.warn,body.game .resultnote.warn,body.game .feedback.warn,body.game .notice{background:var(--amber2);color:var(--amber)}
+body.game .metric.primarymetric{background:var(--teal2);border-color:var(--line)}
+body.game .diagram-wrap{background:var(--diagram);border-color:var(--line)}
+body.game #toast{background:var(--header);color:var(--header-text)}
+body.game .button.danger,body.game button.danger{color:var(--red)}
+body.game .theme-control select{background:var(--surface);color:var(--ink);border-color:var(--line)}
+body.game .topactions{align-items:center}
+body.game .missionnav,body.game .panel,body.game .brief{box-shadow:var(--shadow)}
+body.game button:not(:disabled):hover{border-color:var(--teal)}
+:root[data-theme="classroom"] body.game{font-size:16px}
+:root[data-theme="classroom"] body.game .panelhead h2{font-size:19px}
+:root[data-theme="classroom"] body.game .chart{height:260px}
+:root[data-theme="classroom"] body.game .diagram-wrap canvas{height:300px}
+:root[data-theme="classroom"] body.catalogue .hero h1{letter-spacing:-.035em}
+@media(max-width:760px){.theme-control{flex-wrap:wrap}body.catalogue .head nav{row-gap:10px}}
