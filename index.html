@@ -20,22 +20,28 @@
 :root {
  color-scheme: light;
  --ink:#18313b;--muted:#536b75;--line:#d9e4e5;--paper:#f3f7f7;
- --white:#fff;--surface:#fff;--subtle:#edf4f3;--teal:#08776e;
- --teal2:#e6f5f1;--teal-lite:var(--teal2);--amber:#a65316;--amber2:#fff3e0;
- --blue:#276b9b;--blue2:#e8f3fc;--red:#a3433c;
+ --white:#fff;--surface:#fff;--subtle:#edf4f3;--teal:#005f99;
+ --teal2:#e6f1fa;--teal-lite:var(--teal2);--amber:#964600;--amber2:#fff3e0;
+ --blue:#005f99;--blue2:#e8f3fc;--red:#964600;
  --header:#16343b;--header-text:#f6fbfa;--header-muted:#b9d1d4;
- --action:#08776e;--on-action:#fff;--focus:#08776e;--graph-grid:#dce5e7;
- --graph-axis:#81969d;--diagram:#f4f8f8;--r:16px;
+ --action:#005f99;--on-action:#fff;--focus:#005f99;--graph-grid:#dce5e7;
+ --graph-axis:#546975;--diagram:#f4f8f8;--r:16px;
+ --boundary:#627584;--core:#184c78;--core-text:#fff;--coat:#f4d5a0;--hatch:#805013;--diagram-stroke:#263b49;
+ --air:#005f99;--curve:#005f99;--reference:#495762;--target:#964600;--critical:#005f99;--breakeven:#964600;--point:#182c3e;
+ --hero-air:#c4e5ff;--hero-outline:#fff;--hero-coat:#f4d5a0;--hero-hatch:#805013;
  --shadow:0 4px 22px #16353b0a;--font:system-ui,-apple-system,"Segoe UI",sans-serif;
 }
 :root[data-theme="engineering"] {
  color-scheme:dark;
  --ink:#e5edf6;--muted:#b1c0d1;--line:#34475d;--paper:#101923;
- --white:#182533;--surface:#182533;--subtle:#203145;--teal:#5adde2;
- --teal2:#113a43;--amber:#ffbf79;--amber2:#432d1c;--blue:#82caff;
- --blue2:#203a55;--red:#ffaaa5;--header:#0b141e;--header-text:#e5edf6;
- --header-muted:#b1c0d1;--action:#59d9dc;--on-action:#102b32;--focus:#8bdeff;
+ --white:#182533;--surface:#182533;--subtle:#203145;--teal:#a5d8ff;
+ --teal2:#203a55;--amber:#ffbf79;--amber2:#432d1c;--blue:#a5d8ff;
+ --blue2:#203a55;--red:#ffbf79;--header:#0b141e;--header-text:#e5edf6;
+ --header-muted:#b1c0d1;--action:#a5d8ff;--on-action:#102438;--focus:#a5d8ff;
  --graph-grid:#304359;--graph-axis:#91a7bc;--diagram:#111e2d;--r:8px;
+ --boundary:#a2b4c6;--core:#295477;--core-text:#fff;--coat:#f1c789;--hatch:#71451a;--diagram-stroke:#e5edf6;
+ --air:#a5d8ff;--curve:#a5d8ff;--reference:#b1c0d1;--target:#ffbf79;--critical:#a5d8ff;--breakeven:#ffbf79;--point:#fff;
+ --hero-air:#c4e5ff;--hero-outline:#fff;--hero-coat:#f1c789;--hero-hatch:#71451a;
  --shadow:0 6px 22px #0002;
 }
 :root[data-theme="classroom"] {
@@ -43,10 +49,23 @@
  --ink:#202735;--muted:#454e5d;--line:#ccd1d9;--paper:#faf8f3;
  --white:#fff;--surface:#fff;--subtle:#f0ede5;--teal:#244eb0;
  --teal2:#e9efff;--amber:#99480c;--amber2:#fff0d8;--blue:#2459b6;
- --blue2:#e9efff;--red:#9b2525;--header:#233760;--header-text:#fff;
+ --blue2:#e9efff;--red:#99480c;--header:#233760;--header-text:#fff;
  --header-muted:#dce5fb;--action:#244eb0;--on-action:#fff;--focus:#244eb0;
  --graph-grid:#dce0e6;--graph-axis:#6d7788;--diagram:#f7f5ee;--r:12px;
+ --boundary:#5b6677;--core:#233760;--core-text:#fff;--coat:#f4d5a0;--hatch:#805013;--diagram-stroke:#202735;
+ --air:#244eb0;--curve:#244eb0;--reference:#454e5d;--target:#99480c;--critical:#244eb0;--breakeven:#99480c;--point:#202735;
+ --hero-air:#dce5fb;--hero-outline:#fff;--hero-coat:#f4d5a0;--hero-hatch:#805013;
  --shadow:none;
+}
+:root[data-theme="monochrome"] {
+ color-scheme:light;
+ --ink:#171717;--muted:#444;--line:#c3c3c3;--paper:#f5f5f5;--white:#fff;--surface:#fff;--subtle:#eee;
+ --teal:#222;--teal2:#e9e9e9;--amber:#333;--amber2:#ececec;--blue:#222;--blue2:#e9e9e9;--red:#222;
+ --header:#202020;--header-text:#fff;--header-muted:#e5e5e5;--action:#222;--on-action:#fff;--focus:#111;
+ --graph-grid:#ddd;--graph-axis:#555;--diagram:#fafafa;--r:8px;--shadow:none;
+ --boundary:#555;--core:#353535;--core-text:#fff;--coat:#ddd;--hatch:#555;--diagram-stroke:#222;
+ --air:#333;--curve:#171717;--reference:#555;--target:#333;--critical:#222;--breakeven:#333;--point:#111;
+ --hero-air:#eee;--hero-outline:#fff;--hero-coat:#ddd;--hero-hatch:#555;
 }
 html body{background:var(--paper);color:var(--ink);font-family:var(--font)}
 .theme-control{display:flex;gap:7px;align-items:center;white-space:nowrap;font-size:12px;font-weight:650}
@@ -96,17 +115,71 @@ body.game button:not(:disabled):hover{border-color:var(--teal)}
 :root[data-theme="classroom"] body.game .diagram-wrap canvas{height:300px}
 :root[data-theme="classroom"] body.catalogue .hero h1{letter-spacing:-.035em}
 @media(max-width:760px){.theme-control{flex-wrap:wrap}body.catalogue .head nav{row-gap:10px}}
+
+/* Accessibility: colour is supplementary, never the sole encoding. */
+body.game button,body.game input:not([type=radio]):not([type=range]),body.game select,
+body.game textarea,body.game .choice span,body.game .theme-control select,
+body.catalogue .theme-control select,body.catalogue .cta.secondary{border-color:var(--boundary)}
+body.game .topactions button{border-color:var(--header-muted)}
+body.game .topactions .theme-control select{border-color:var(--boundary)}
+body.game .missionnav.active,body.game .phase button.active,body.game .choice input:checked + span{outline:2px solid var(--teal);outline-offset:-3px;font-weight:750}
+body.game .choice input:checked + span::after{content:" ✓";font-weight:800}
+body.game .choice input:focus-visible + span{outline:3px solid var(--focus);outline-offset:2px}
+body.game .mode-switch button.active{box-shadow:inset 0 -3px var(--on-action)}
+body.game .topactions button:focus-visible,body.catalogue .hero a:focus-visible{outline-color:var(--header-text)}
+body.game input[type=range]{appearance:none;background:transparent;height:24px;border:0}
+body.game input[type=range]::-webkit-slider-runnable-track{background:var(--surface);border:1px solid var(--boundary);border-radius:8px;height:8px}
+body.game input[type=range]::-webkit-slider-thumb{appearance:none;background:var(--action);border:2px solid var(--surface);box-shadow:0 0 0 1px var(--boundary);width:18px;height:18px;border-radius:50%;margin-top:-6px}
+body.game input[type=range]::-moz-range-track{background:var(--surface);border:1px solid var(--boundary);border-radius:8px;height:7px}
+body.game input[type=range]::-moz-range-thumb{background:var(--action);border:2px solid var(--surface);box-shadow:0 0 0 1px var(--boundary);width:15px;height:15px;border-radius:50%}
+body.game .s-hot{background:var(--core);border:1px solid var(--diagram-stroke);width:13px;height:13px;border-radius:50%}
+body.game .s-ins,.res-conduction{background:repeating-linear-gradient(135deg,var(--coat) 0 4px,var(--hatch) 4px 6px);border:1px solid var(--boundary)}
+body.game .s-conv{background:none;color:var(--air);font-size:16px;line-height:1;width:auto;height:auto}
+body.game .res-convection{background:var(--air)}
+body.game .bar{height:15px;border:1px solid var(--boundary)}
+body.game .temperature{background:linear-gradient(90deg,#222,#868686,#ddd);border:1px solid var(--boundary)}
+body.game .inscol{color:var(--amber)}
+body.game .convcol{color:var(--blue)}
+body.game .feedback.good{border-left:4px solid var(--teal)}
+body.game .feedback.warn{border-left:4px dashed var(--amber)}
+body.game .error:not(:empty){border-left:3px solid var(--red);padding-left:7px;font-weight:650}
+.chart-key{display:inline-block;flex:none;width:24px;height:10px;position:relative;vertical-align:middle}
+.chart-key::after{content:"";display:block;position:absolute;left:0;right:0;top:4px;border-top:2px solid var(--curve)}
+.chart-key.reference::after{border-top:2px dashed var(--reference)}
+.chart-key.target::after{border-top:3px double var(--target)}
+.chart-key.critical::after{border-top:2px dotted var(--critical)}
+.chart-key.breakeven::after{border-top:2px dashed var(--breakeven)}
+.chart-key.point::after,.chart-key.trial::after{left:8px;right:auto;top:0;width:9px;height:9px;border:2px solid var(--point);border-radius:50%;background:var(--point)}
+.chart-key.trial::after{background:var(--surface);border-radius:1px}
+body.game .data-details{margin-top:12px}
+body.game .data-details summary{cursor:pointer;font-weight:650;color:var(--ink)}
+body.game .data-details table{width:100%;border-collapse:collapse;font-size:12px}
+body.game .data-details th,body.game .data-details td{text-align:right;padding:4px;border-bottom:1px solid var(--line)}
+body.game .data-details th:first-child,body.game .data-details td:first-child{text-align:left}
+:root[data-theme="monochrome"] body.game .chart{height:260px}
+@media(forced-colors:active){body.game .choice input:checked+span,body.game .missionnav.active,body.game .phase button.active{outline:3px solid Highlight}body.game .mode-switch button.active{border:2px solid Highlight}}
+body.catalogue .hero .cta{border-color:var(--header-text)}
+.chart-key.target::after{border:0;height:2px;background:repeating-linear-gradient(90deg,var(--target) 0 9px,transparent 9px 12px,var(--target) 12px 14px,transparent 14px 17px)}
+.chart-key.breakeven::after{border:0;height:2px;background:repeating-linear-gradient(90deg,var(--breakeven) 0 9px,transparent 9px 13px)}
+body.game .mode-switch button.active{border-color:var(--action)}
+body.game .choice span{min-height:38px}
 </style>
 <script data-shared-design="themes.js">
 /* Shared appearance preferences; independent of game progress and assessment. */
 (function(){
  const key='heat-transfer-games-theme-v1';
- const valid=['laboratory','engineering','classroom'];
+ const valid=['laboratory','engineering','classroom','monochrome'];
  let current='laboratory';
  try{const stored=localStorage.getItem(key);if(valid.includes(stored))current=stored}catch{}
  const root=document.documentElement;
  root.dataset.theme=current;
  window.htColor=function(name){return getComputedStyle(root).getPropertyValue('--'+name).trim()};
+ window.htMark=function(ctx,x,y,type,r,color){
+  ctx.save();ctx.beginPath();ctx.lineWidth=2;ctx.strokeStyle=color;ctx.fillStyle=color;
+  if(type==='square'){ctx.rect(x-r,y-r,2*r,2*r);ctx.fillStyle=window.htColor('surface');ctx.fill();ctx.stroke()}
+  else{ctx.arc(x,y,r,0,2*Math.PI);ctx.fill();ctx.strokeStyle=window.htColor('surface');ctx.stroke()}
+  ctx.restore();
+ };
  function connect(){
   const picker=document.getElementById('themePicker');
   if(!picker)return;
@@ -123,7 +196,7 @@ body.game button:not(:disabled):hover{border-color:var(--teal)}
 </script>
 </head>
 <body class="catalogue">
-<header><div class="container head"><a href="./" class="brand"><span class="brandMark" aria-hidden="true">∿</span> Heat Transfer Games</a><nav aria-label="Site navigation"><a href="#games">Games</a><a href="#educators">For educators</a><a href="#about">About</a></nav><label class="theme-control" for="themePicker">Appearance <select id="themePicker"><option value="laboratory">Laboratory</option><option value="engineering">Engineering · Dark</option><option value="classroom">Classroom</option></select></label></div></header>
+<header><div class="container head"><a href="./" class="brand"><span class="brandMark" aria-hidden="true">∿</span> Heat Transfer Games</a><nav aria-label="Site navigation"><a href="#games">Games</a><a href="#educators">For educators</a><a href="#about">About</a></nav><label class="theme-control" for="themePicker">Appearance <select id="themePicker"><option value="laboratory">Accessible Laboratory</option><option value="engineering">Accessible Engineering</option><option value="classroom">High-Contrast Classroom</option><option value="monochrome">Monochrome</option></select></label></div></header>
 <main class="container">
 <section class="hero" aria-labelledby="title">
 <div><div class="kicker">Engineering Learning Games</div><h1 id="title">Learn heat transfer<br>by experimenting.</h1><p>Make predictions, test physical models, and solve engineering challenges. Explore freely, learn from mistakes, and develop thermal engineering intuition.</p><a class="cta" href="#games">Explore the games <span aria-hidden="true">↓</span></a></div>
@@ -132,8 +205,8 @@ body.game button:not(:disabled):hover{border-color:var(--teal)}
 <section id="games">
 <div class="section-head"><h2>Play now</h2><p>Browser-based · No account required</p></div>
 <article class="feature">
-<div class="feature-visual"><div style="width:100%;max-width:440px"><canvas id="curve" style="display:block;width:100%;height:240px" role="img" aria-label="Schematic graph: heat loss can rise as coating is added, reach a critical maximum, then fall."></canvas><div style="display:flex;justify-content:center;gap:15px;flex-wrap:wrap;font-size:11px;color:var(--muted)"><span>━━ Heat loss</span><span>┄┄ Bare-cylinder reference</span></div></div></div>
-<div class="feature-copy"><span class="badge"><span class="dot"></span> Playable prototype</span><span class="meta">HT-G01 · V0.2 interface</span>
+<div class="feature-visual"><div style="width:100%;max-width:440px"><canvas id="curve" style="display:block;width:100%;height:240px" role="img" aria-label="Schematic graph: heat loss can rise as coating is added, reach a critical maximum, then fall."></canvas><div style="display:flex;justify-content:center;gap:15px;flex-wrap:wrap;font-size:11px;color:var(--muted)"><span>━━ Heat loss (solid)</span><span>┄┄ Bare-cylinder reference (dashed)</span></div></div></div>
+<div class="feature-copy"><span class="badge"><span class="dot"></span> Playable prototype</span><span class="meta">HT-G01 · V0.3 interface</span>
 <h3>The Insulation Paradox</h3><p>When can adding thermal insulation increase heat loss? Discover the critical radius, find the break-even thickness, and design coatings for different heat-transfer objectives.</p>
 <div class="features"><span>Steady-state conduction</span><span>Explore mode</span><span>3 missions</span><span>Approx. 40 min</span></div>
 <div class="actions"><a class="cta" href="games/HT-G01-The-Insulation-Paradox.html">Play game <span aria-hidden="true">→</span></a><a class="cta secondary" href="games/HT-G01-The-Insulation-Paradox.html" download>Download HTML</a></div>
@@ -149,21 +222,24 @@ body.game button:not(:disabled):hover{border-color:var(--teal)}
 <a class="cta secondary" href="scorm/HT-G01-The-Insulation-Paradox-SCORM-1.2.zip" download>Download SCORM 1.2</a>
 </section>
 <section id="about" class="small" style="margin:0 0 26px"><h2 style="font-size:20px;color:var(--ink);margin:0 0 6px">About the project</h2><p style="margin:0;max-width:800px">Heat Transfer Games is a course-independent educational resource for undergraduate engineering learners. The games emphasize prediction, experiment, explanation and redesign. The simulations use simplified physical models for learning, not industrial design or safety certification.</p></section>
-<footer><div class="footer-line"><span>Project lead: Majid Hassan Khan</span><span>Engineering Learning Games · Themed interface · V0.2</span></div><p style="margin:7px 0 0">Learners' game progress is stored locally by the standalone game; the website does not collect experiment records. Use the export function to share them voluntarily.</p></footer>
+<footer><div class="footer-line"><span>Project lead: Majid Hassan Khan</span><span>Engineering Learning Games · Accessible interface · V0.3</span></div><p style="margin:7px 0 0">Learners' game progress is stored locally by the standalone game; the website does not collect experiment records. Use the export function to share them voluntarily.</p></footer>
 </main>
 <script>
 (function(){
  function prep(el){const r=el.getBoundingClientRect(), w=r.width,h=r.height;if(!w||!h)return null;const d=Math.min(devicePixelRatio||1,2);el.width=Math.round(w*d);el.height=Math.round(h*d);const c=el.getContext('2d');c.scale(d,d);return {c,w,h}}
  function pipe(){const o=prep(document.getElementById('pipe'));if(!o)return;const {c,w,h}=o,x=w/2,y=h/2,rad=Math.min(w,h)*.32;
  function ring(r,fill,stroke){c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fillStyle=fill;c.fill();if(stroke){c.strokeStyle=stroke;c.lineWidth=1.5;c.stroke()}}
- const g=c.createRadialGradient(x,y,rad*.42,x,y,rad);g.addColorStop(0,'#f4cc82');g.addColorStop(1,'#bc7f36');ring(rad,g,'#f4cc82');const hot=c.createRadialGradient(x,y,0,x,y,rad*.45);hot.addColorStop(0,'#f0aa76');hot.addColorStop(1,'#bd5e46');ring(rad*.45,hot,'#f0aa76');
- for(let i=0;i<12;i++){const a=(i+.5)*Math.PI/6,r1=rad+7,r2=rad+23,sx=x+Math.cos(a)*r1,sy=y+Math.sin(a)*r1,ex=x+Math.cos(a)*r2,ey=y+Math.sin(a)*r2;c.strokeStyle='#a9cfd4';c.fillStyle='#a9cfd4';c.lineWidth=1.7;c.beginPath();c.moveTo(sx,sy);c.lineTo(ex,ey);c.stroke();c.beginPath();c.moveTo(ex,ey);c.lineTo(ex-6*Math.cos(a-.55),ey-6*Math.sin(a-.55));c.lineTo(ex-6*Math.cos(a+.55),ey-6*Math.sin(a+.55));c.closePath();c.fill()}
- c.strokeStyle='#a6d8dc';c.setLineDash([4,4]);c.beginPath();c.arc(x,y,rad*.72,0,Math.PI*2);c.stroke();c.setLineDash([]);
- c.fillStyle='#f5fafa';c.font='600 12px system-ui';c.textAlign='center';c.fillText('Hot core',x,y+5);c.font='11px system-ui';c.fillText('Coating',x,y-rad*.62)}
+ ring(rad,window.htColor('hero-coat'),window.htColor('hero-outline'));
+ c.save();c.beginPath();c.arc(x,y,rad,0,Math.PI*2);c.arc(x,y,rad*.45,0,Math.PI*2,true);c.clip();c.strokeStyle=window.htColor('hero-hatch');c.lineWidth=1.5;
+ for(let a=x-rad*2;a<x+rad*2;a+=9){c.beginPath();c.moveTo(a,y-rad);c.lineTo(a+rad*2,y+rad);c.stroke()}c.restore();
+ ring(rad*.45,window.htColor('core'),window.htColor('hero-outline'));
+ for(let i=0;i<12;i++){const a=(i+.5)*Math.PI/6,r1=rad+7,r2=rad+23,sx=x+Math.cos(a)*r1,sy=y+Math.sin(a)*r1,ex=x+Math.cos(a)*r2,ey=y+Math.sin(a)*r2;c.strokeStyle=window.htColor('hero-air');c.fillStyle=window.htColor('hero-air');c.lineWidth=1.7;c.beginPath();c.moveTo(sx,sy);c.lineTo(ex,ey);c.stroke();c.beginPath();c.moveTo(ex,ey);c.lineTo(ex-6*Math.cos(a-.55),ey-6*Math.sin(a-.55));c.lineTo(ex-6*Math.cos(a+.55),ey-6*Math.sin(a+.55));c.closePath();c.fill()}
+ c.strokeStyle=window.htColor('hero-outline');c.setLineDash([4,4]);c.beginPath();c.arc(x,y,rad*.72,0,Math.PI*2);c.stroke();c.setLineDash([]);
+ c.fillStyle=window.htColor('core-text');c.font='600 12px system-ui';c.textAlign='center';c.fillText('Hot core',x,y+5);c.fillStyle=window.htColor('hero-outline');c.font='11px system-ui';c.fillText('Hatched coating',x,y+rad+35)}
  function curve(){const o=prep(document.getElementById('curve'));if(!o)return;const {c,w,h}=o,l=43,r=w-17,t=16,b=h-36,x=v=>l+(r-l)*v,y=v=>b-(b-t)*v;
  const q=t=>2*Math.PI*60/(Math.log((.01+t)/.01)/.2+1/(10*(.01+t))),base=q(0),max=50;
  c.font='11px system-ui';c.lineWidth=1;c.textAlign='right';for(let i=0;i<=4;i++){c.strokeStyle=window.htColor('graph-grid');c.beginPath();c.moveTo(l,y(i/4));c.lineTo(r,y(i/4));c.stroke();}
- c.strokeStyle=window.htColor('graph-axis');c.beginPath();c.moveTo(l,t);c.lineTo(l,b);c.lineTo(r,b);c.stroke();c.strokeStyle=window.htColor('graph-axis');c.setLineDash([4,4]);c.beginPath();c.moveTo(l,y(base/max));c.lineTo(r,y(base/max));c.stroke();c.strokeStyle=window.htColor('blue');c.beginPath();c.moveTo(x(.2),y(q(.01)/max));c.lineTo(x(.2),b);c.stroke();c.setLineDash([]);c.strokeStyle=window.htColor('amber');c.lineWidth=3;c.beginPath();for(let i=0;i<=200;i++){const xx=i/200,yy=q(xx*.05)/max;i?c.lineTo(x(xx),y(yy)):c.moveTo(x(xx),y(yy))}c.stroke();c.beginPath();c.fillStyle=window.htColor('blue');c.arc(x(.2),y(q(.01)/max),5,0,2*Math.PI);c.fill();c.fillStyle=window.htColor('blue');c.textAlign='center';c.font='600 11px system-ui';c.fillText('Critical maximum',x(.2)+25,t+1);c.fillStyle=window.htColor('muted');c.font='11px system-ui';c.fillText('Insulation thickness',l+(r-l)/2,h-8);c.save();c.translate(12,(t+b)/2);c.rotate(-Math.PI/2);c.fillText('Heat loss',0,0);c.restore()}
+ c.strokeStyle=window.htColor('graph-axis');c.beginPath();c.moveTo(l,t);c.lineTo(l,b);c.lineTo(r,b);c.stroke();c.strokeStyle=window.htColor('graph-axis');c.setLineDash([4,4]);c.beginPath();c.moveTo(l,y(base/max));c.lineTo(r,y(base/max));c.stroke();c.strokeStyle=window.htColor('critical');c.setLineDash([2,4]);c.beginPath();c.moveTo(x(.2),y(q(.01)/max));c.lineTo(x(.2),b);c.stroke();c.setLineDash([]);c.strokeStyle=window.htColor('curve');c.lineWidth=3;c.beginPath();for(let i=0;i<=200;i++){const xx=i/200,yy=q(xx*.05)/max;i?c.lineTo(x(xx),y(yy)):c.moveTo(x(xx),y(yy))}c.stroke();c.beginPath();c.fillStyle=window.htColor('critical');c.arc(x(.2),y(q(.01)/max),5,0,2*Math.PI);c.fill();c.fillStyle=window.htColor('critical');c.textAlign='center';c.font='600 11px system-ui';c.fillText('Critical maximum',x(.2)+25,t+1);c.fillStyle=window.htColor('muted');c.font='11px system-ui';c.fillText('Insulation thickness',l+(r-l)/2,h-8);c.save();c.translate(12,(t+b)/2);c.rotate(-Math.PI/2);c.fillText('Heat loss',0,0);c.restore()}
  function draw(){pipe();curve()}draw();window.addEventListener('resize',draw);
 })();
 </script>

@@ -15,22 +15,28 @@
 :root {
  color-scheme: light;
  --ink:#18313b;--muted:#536b75;--line:#d9e4e5;--paper:#f3f7f7;
- --white:#fff;--surface:#fff;--subtle:#edf4f3;--teal:#08776e;
- --teal2:#e6f5f1;--teal-lite:var(--teal2);--amber:#a65316;--amber2:#fff3e0;
- --blue:#276b9b;--blue2:#e8f3fc;--red:#a3433c;
+ --white:#fff;--surface:#fff;--subtle:#edf4f3;--teal:#005f99;
+ --teal2:#e6f1fa;--teal-lite:var(--teal2);--amber:#964600;--amber2:#fff3e0;
+ --blue:#005f99;--blue2:#e8f3fc;--red:#964600;
  --header:#16343b;--header-text:#f6fbfa;--header-muted:#b9d1d4;
- --action:#08776e;--on-action:#fff;--focus:#08776e;--graph-grid:#dce5e7;
- --graph-axis:#81969d;--diagram:#f4f8f8;--r:16px;
+ --action:#005f99;--on-action:#fff;--focus:#005f99;--graph-grid:#dce5e7;
+ --graph-axis:#546975;--diagram:#f4f8f8;--r:16px;
+ --boundary:#627584;--core:#184c78;--core-text:#fff;--coat:#f4d5a0;--hatch:#805013;--diagram-stroke:#263b49;
+ --air:#005f99;--curve:#005f99;--reference:#495762;--target:#964600;--critical:#005f99;--breakeven:#964600;--point:#182c3e;
+ --hero-air:#c4e5ff;--hero-outline:#fff;--hero-coat:#f4d5a0;--hero-hatch:#805013;
  --shadow:0 4px 22px #16353b0a;--font:system-ui,-apple-system,"Segoe UI",sans-serif;
 }
 :root[data-theme="engineering"] {
  color-scheme:dark;
  --ink:#e5edf6;--muted:#b1c0d1;--line:#34475d;--paper:#101923;
- --white:#182533;--surface:#182533;--subtle:#203145;--teal:#5adde2;
- --teal2:#113a43;--amber:#ffbf79;--amber2:#432d1c;--blue:#82caff;
- --blue2:#203a55;--red:#ffaaa5;--header:#0b141e;--header-text:#e5edf6;
- --header-muted:#b1c0d1;--action:#59d9dc;--on-action:#102b32;--focus:#8bdeff;
+ --white:#182533;--surface:#182533;--subtle:#203145;--teal:#a5d8ff;
+ --teal2:#203a55;--amber:#ffbf79;--amber2:#432d1c;--blue:#a5d8ff;
+ --blue2:#203a55;--red:#ffbf79;--header:#0b141e;--header-text:#e5edf6;
+ --header-muted:#b1c0d1;--action:#a5d8ff;--on-action:#102438;--focus:#a5d8ff;
  --graph-grid:#304359;--graph-axis:#91a7bc;--diagram:#111e2d;--r:8px;
+ --boundary:#a2b4c6;--core:#295477;--core-text:#fff;--coat:#f1c789;--hatch:#71451a;--diagram-stroke:#e5edf6;
+ --air:#a5d8ff;--curve:#a5d8ff;--reference:#b1c0d1;--target:#ffbf79;--critical:#a5d8ff;--breakeven:#ffbf79;--point:#fff;
+ --hero-air:#c4e5ff;--hero-outline:#fff;--hero-coat:#f1c789;--hero-hatch:#71451a;
  --shadow:0 6px 22px #0002;
 }
 :root[data-theme="classroom"] {
@@ -38,10 +44,23 @@
  --ink:#202735;--muted:#454e5d;--line:#ccd1d9;--paper:#faf8f3;
  --white:#fff;--surface:#fff;--subtle:#f0ede5;--teal:#244eb0;
  --teal2:#e9efff;--amber:#99480c;--amber2:#fff0d8;--blue:#2459b6;
- --blue2:#e9efff;--red:#9b2525;--header:#233760;--header-text:#fff;
+ --blue2:#e9efff;--red:#99480c;--header:#233760;--header-text:#fff;
  --header-muted:#dce5fb;--action:#244eb0;--on-action:#fff;--focus:#244eb0;
  --graph-grid:#dce0e6;--graph-axis:#6d7788;--diagram:#f7f5ee;--r:12px;
+ --boundary:#5b6677;--core:#233760;--core-text:#fff;--coat:#f4d5a0;--hatch:#805013;--diagram-stroke:#202735;
+ --air:#244eb0;--curve:#244eb0;--reference:#454e5d;--target:#99480c;--critical:#244eb0;--breakeven:#99480c;--point:#202735;
+ --hero-air:#dce5fb;--hero-outline:#fff;--hero-coat:#f4d5a0;--hero-hatch:#805013;
  --shadow:none;
+}
+:root[data-theme="monochrome"] {
+ color-scheme:light;
+ --ink:#171717;--muted:#444;--line:#c3c3c3;--paper:#f5f5f5;--white:#fff;--surface:#fff;--subtle:#eee;
+ --teal:#222;--teal2:#e9e9e9;--amber:#333;--amber2:#ececec;--blue:#222;--blue2:#e9e9e9;--red:#222;
+ --header:#202020;--header-text:#fff;--header-muted:#e5e5e5;--action:#222;--on-action:#fff;--focus:#111;
+ --graph-grid:#ddd;--graph-axis:#555;--diagram:#fafafa;--r:8px;--shadow:none;
+ --boundary:#555;--core:#353535;--core-text:#fff;--coat:#ddd;--hatch:#555;--diagram-stroke:#222;
+ --air:#333;--curve:#171717;--reference:#555;--target:#333;--critical:#222;--breakeven:#333;--point:#111;
+ --hero-air:#eee;--hero-outline:#fff;--hero-coat:#ddd;--hero-hatch:#555;
 }
 html body{background:var(--paper);color:var(--ink);font-family:var(--font)}
 .theme-control{display:flex;gap:7px;align-items:center;white-space:nowrap;font-size:12px;font-weight:650}
@@ -91,17 +110,71 @@ body.game button:not(:disabled):hover{border-color:var(--teal)}
 :root[data-theme="classroom"] body.game .diagram-wrap canvas{height:300px}
 :root[data-theme="classroom"] body.catalogue .hero h1{letter-spacing:-.035em}
 @media(max-width:760px){.theme-control{flex-wrap:wrap}body.catalogue .head nav{row-gap:10px}}
+
+/* Accessibility: colour is supplementary, never the sole encoding. */
+body.game button,body.game input:not([type=radio]):not([type=range]),body.game select,
+body.game textarea,body.game .choice span,body.game .theme-control select,
+body.catalogue .theme-control select,body.catalogue .cta.secondary{border-color:var(--boundary)}
+body.game .topactions button{border-color:var(--header-muted)}
+body.game .topactions .theme-control select{border-color:var(--boundary)}
+body.game .missionnav.active,body.game .phase button.active,body.game .choice input:checked + span{outline:2px solid var(--teal);outline-offset:-3px;font-weight:750}
+body.game .choice input:checked + span::after{content:" ✓";font-weight:800}
+body.game .choice input:focus-visible + span{outline:3px solid var(--focus);outline-offset:2px}
+body.game .mode-switch button.active{box-shadow:inset 0 -3px var(--on-action)}
+body.game .topactions button:focus-visible,body.catalogue .hero a:focus-visible{outline-color:var(--header-text)}
+body.game input[type=range]{appearance:none;background:transparent;height:24px;border:0}
+body.game input[type=range]::-webkit-slider-runnable-track{background:var(--surface);border:1px solid var(--boundary);border-radius:8px;height:8px}
+body.game input[type=range]::-webkit-slider-thumb{appearance:none;background:var(--action);border:2px solid var(--surface);box-shadow:0 0 0 1px var(--boundary);width:18px;height:18px;border-radius:50%;margin-top:-6px}
+body.game input[type=range]::-moz-range-track{background:var(--surface);border:1px solid var(--boundary);border-radius:8px;height:7px}
+body.game input[type=range]::-moz-range-thumb{background:var(--action);border:2px solid var(--surface);box-shadow:0 0 0 1px var(--boundary);width:15px;height:15px;border-radius:50%}
+body.game .s-hot{background:var(--core);border:1px solid var(--diagram-stroke);width:13px;height:13px;border-radius:50%}
+body.game .s-ins,.res-conduction{background:repeating-linear-gradient(135deg,var(--coat) 0 4px,var(--hatch) 4px 6px);border:1px solid var(--boundary)}
+body.game .s-conv{background:none;color:var(--air);font-size:16px;line-height:1;width:auto;height:auto}
+body.game .res-convection{background:var(--air)}
+body.game .bar{height:15px;border:1px solid var(--boundary)}
+body.game .temperature{background:linear-gradient(90deg,#222,#868686,#ddd);border:1px solid var(--boundary)}
+body.game .inscol{color:var(--amber)}
+body.game .convcol{color:var(--blue)}
+body.game .feedback.good{border-left:4px solid var(--teal)}
+body.game .feedback.warn{border-left:4px dashed var(--amber)}
+body.game .error:not(:empty){border-left:3px solid var(--red);padding-left:7px;font-weight:650}
+.chart-key{display:inline-block;flex:none;width:24px;height:10px;position:relative;vertical-align:middle}
+.chart-key::after{content:"";display:block;position:absolute;left:0;right:0;top:4px;border-top:2px solid var(--curve)}
+.chart-key.reference::after{border-top:2px dashed var(--reference)}
+.chart-key.target::after{border-top:3px double var(--target)}
+.chart-key.critical::after{border-top:2px dotted var(--critical)}
+.chart-key.breakeven::after{border-top:2px dashed var(--breakeven)}
+.chart-key.point::after,.chart-key.trial::after{left:8px;right:auto;top:0;width:9px;height:9px;border:2px solid var(--point);border-radius:50%;background:var(--point)}
+.chart-key.trial::after{background:var(--surface);border-radius:1px}
+body.game .data-details{margin-top:12px}
+body.game .data-details summary{cursor:pointer;font-weight:650;color:var(--ink)}
+body.game .data-details table{width:100%;border-collapse:collapse;font-size:12px}
+body.game .data-details th,body.game .data-details td{text-align:right;padding:4px;border-bottom:1px solid var(--line)}
+body.game .data-details th:first-child,body.game .data-details td:first-child{text-align:left}
+:root[data-theme="monochrome"] body.game .chart{height:260px}
+@media(forced-colors:active){body.game .choice input:checked+span,body.game .missionnav.active,body.game .phase button.active{outline:3px solid Highlight}body.game .mode-switch button.active{border:2px solid Highlight}}
+body.catalogue .hero .cta{border-color:var(--header-text)}
+.chart-key.target::after{border:0;height:2px;background:repeating-linear-gradient(90deg,var(--target) 0 9px,transparent 9px 12px,var(--target) 12px 14px,transparent 14px 17px)}
+.chart-key.breakeven::after{border:0;height:2px;background:repeating-linear-gradient(90deg,var(--breakeven) 0 9px,transparent 9px 13px)}
+body.game .mode-switch button.active{border-color:var(--action)}
+body.game .choice span{min-height:38px}
 </style>
 <script data-shared-design="themes.js">
 /* Shared appearance preferences; independent of game progress and assessment. */
 (function(){
  const key='heat-transfer-games-theme-v1';
- const valid=['laboratory','engineering','classroom'];
+ const valid=['laboratory','engineering','classroom','monochrome'];
  let current='laboratory';
  try{const stored=localStorage.getItem(key);if(valid.includes(stored))current=stored}catch{}
  const root=document.documentElement;
  root.dataset.theme=current;
  window.htColor=function(name){return getComputedStyle(root).getPropertyValue('--'+name).trim()};
+ window.htMark=function(ctx,x,y,type,r,color){
+  ctx.save();ctx.beginPath();ctx.lineWidth=2;ctx.strokeStyle=color;ctx.fillStyle=color;
+  if(type==='square'){ctx.rect(x-r,y-r,2*r,2*r);ctx.fillStyle=window.htColor('surface');ctx.fill();ctx.stroke()}
+  else{ctx.arc(x,y,r,0,2*Math.PI);ctx.fill();ctx.strokeStyle=window.htColor('surface');ctx.stroke()}
+  ctx.restore();
+ };
  function connect(){
   const picker=document.getElementById('themePicker');
   if(!picker)return;
@@ -118,7 +191,7 @@ body.game button:not(:disabled):hover{border-color:var(--teal)}
 </script>
 </head>
 <body class="game">
-<header class="top"><div class="topinner"><div class="brand">Heat Transfer Engineering Games <span>HT-G01 · Steady-State Conduction · Interface V0.2</span></div><div class="topactions"><label class="theme-control" for="themePicker">Appearance <select id="themePicker"><option value="laboratory">Laboratory</option><option value="engineering">Engineering · Dark</option><option value="classroom">Classroom</option></select></label><button id="exportBtn">Export record</button><button id="importBtn">Import record</button><button id="helpBtn">How to play</button><button id="resetBtn">Reset game</button><input type="file" accept=".json,application/json" id="importFile" hidden></div></div></header>
+<header class="top"><div class="topinner"><div class="brand">Heat Transfer Engineering Games <span>HT-G01 · Steady-State Conduction · Interface V0.3</span></div><div class="topactions"><label class="theme-control" for="themePicker">Appearance <select id="themePicker"><option value="laboratory">Accessible Laboratory</option><option value="engineering">Accessible Engineering</option><option value="classroom">High-Contrast Classroom</option><option value="monochrome">Monochrome</option></select></label><button id="exportBtn">Export record</button><button id="importBtn">Import record</button><button id="helpBtn">How to play</button><button id="resetBtn">Reset game</button><input type="file" accept=".json,application/json" id="importFile" hidden></div></div></header>
 <main class="shell">
 <section class="hero"><div><div class="eyebrow">Thermal engineering laboratory</div><h1>The Insulation Paradox</h1><p class="subtitle">Make a prediction. Test the physics. Design a better thermal system.</p></div><div class="mode-switch" role="group" aria-label="Game mode"><button id="challengeTab" class="active">Challenge</button><button id="exploreTab">Explore</button></div></section>
 <div id="storageNotice" class="notice" hidden>Browser storage is unavailable. Export your record before closing this page.</div>
@@ -126,8 +199,8 @@ body.game button:not(:disabled):hover{border-color:var(--teal)}
 <section id="brief" class="brief"></section>
 <section class="work">
 <article class="panel controls"><div class="panelhead"><h2>Design controls</h2><span id="controlBadge" class="badge">Proposed</span></div><div id="controls"></div><div class="statusbar"><button id="resetStep" class="small ghost">Reset mission</button><span class="progress" id="attemptCount"></span></div></article>
-<article class="panel"><div class="panelhead"><h2>Thermal system</h2><span id="viewBadge" class="badge blue">Tested design</span></div><div class="diagram-wrap"><canvas id="diagram" aria-label="Cross-sectional diagram of the tested cylinder, insulation and outward heat transfer"></canvas></div><div class="legend"><span><i class="sw s-hot"></i> Hot cylinder</span><span><i class="sw s-ins"></i> Coating</span><span><i class="sw s-conv"></i> Ambient air</span></div><div id="geometry" class="geom"></div><div id="tempReadout"></div></article>
-<article class="panel response"><div class="panelhead"><h2>System response</h2><span id="responseBadge" class="badge blue">Baseline</span></div><div id="metrics" class="metrow"></div><div class="row between"><h3>Heat loss vs. thickness</h3><small>W/m · mm</small></div><canvas class="chart" id="chart" aria-label="Heat loss versus insulation thickness"></canvas><div id="chartLegend" class="legend"></div><div id="markerInfo" class="smalltext" style="margin-top:8px"></div><hr><div class="row between"><h3>Thermal resistances</h3><small>m·K/W</small></div><div id="resistance" class="res"></div><div id="responseNote" class="resultnote"></div></article>
+<article class="panel"><div class="panelhead"><h2>Thermal system</h2><span id="viewBadge" class="badge blue">Tested design</span></div><div class="diagram-wrap"><canvas id="diagram" role="img" aria-label="Cross-sectional diagram of the tested cylinder, insulation and outward heat transfer"></canvas></div><div class="legend"><span><i class="sw s-hot"></i> Hot cylinder (solid)</span><span><i class="sw s-ins"></i> Coating (hatched)</span><span><i class="sw s-conv" aria-hidden="true">→</i> Outward heat flow</span></div><div id="geometry" class="geom"></div><div id="tempReadout"></div></article>
+<article class="panel response"><div class="panelhead"><h2>System response</h2><span id="responseBadge" class="badge blue">Baseline</span></div><div id="metrics" class="metrow"></div><div class="row between"><h3>Heat loss vs. thickness</h3><small>W/m · mm</small></div><canvas class="chart" id="chart" role="img" aria-describedby="chartLegend markerInfo" aria-label="Heat loss versus insulation thickness"></canvas><div id="chartLegend" class="legend"></div><div id="markerInfo" class="smalltext" style="margin-top:8px"></div><details class="data-details"><summary>View plotted values as a table</summary><div id="plotData"></div></details><hr><div class="row between"><h3>Thermal resistances</h3><small>m·K/W</small></div><div id="resistance" class="res"></div><div id="responseNote" class="resultnote"></div></article>
 </section>
 <section id="challengeActions" class="predict">
 <article class="panel" id="predictPanel"><h2>Predict &amp; experiment</h2><p id="compareLabel"></p><fieldset style="border:0;margin:0;padding:0"><legend class="smalltext" style="margin-top:8px">Heat loss compared with the last tested design will (±0.1% is similar):</legend><div class="choices" id="choices"><label class="choice"><input type="radio" name="prediction" value="increase"><span>Increase ↑</span></label><label class="choice"><input type="radio" name="prediction" value="decrease"><span>Decrease ↓</span></label><label class="choice"><input type="radio" name="prediction" value="same"><span>Stay similar ≈</span></label></div></fieldset><label for="reason">Why do you expect this change?</label><textarea id="reason" placeholder="Explain your prediction in terms of thermal resistance."></textarea><div class="statusbar"><button id="runBtn" class="primary">Commit &amp; run experiment</button><button id="hintBtn" class="small ghost">Request hint</button></div><div id="runError" class="error" role="alert"></div><div id="hintText" class="hint"></div></article>
@@ -275,11 +348,15 @@ function drawDiagram(p,c){
  ctx.clearRect(0,0,w,h);ctx.fillStyle=window.htColor('diagram');ctx.fillRect(0,0,w,h);
  ctx.strokeStyle=window.htColor('graph-grid');ctx.lineWidth=.8;for(let x=10;x<w;x+=20){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke()}for(let y=10;y<h;y+=20){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke()}
  const circle=(radius,fill,stroke)=>{ctx.beginPath();ctx.arc(cx,cy,radius,0,Math.PI*2);if(fill){ctx.fillStyle=fill;ctx.fill()}if(stroke){ctx.lineWidth=1.4;ctx.strokeStyle=stroke;ctx.stroke()}};
- if(p.t>0){const g=ctx.createRadialGradient(cx,cy,inner,cx,cy,rad);g.addColorStop(0,'#f5cb7c');g.addColorStop(1,'#cf8e38');circle(rad,g,'#be843e');ctx.save();ctx.beginPath();ctx.arc(cx,cy,rad,0,Math.PI*2);ctx.arc(cx,cy,inner,0,Math.PI*2,true);ctx.clip();ctx.strokeStyle='#fff4cf70';ctx.lineWidth=1;for(let x=cx-rad*2;x<cx+rad*2;x+=9){ctx.beginPath();ctx.moveTo(x,cy-rad);ctx.lineTo(x+rad*2,cy+rad);ctx.stroke()}ctx.restore()}
- const hot=ctx.createRadialGradient(cx,cy,0,cx,cy,inner);hot.addColorStop(0,'#edab75');hot.addColorStop(1,'#ba5841');circle(inner,hot,'#a14c3c');
+ if(p.t>0){
+  circle(rad,window.htColor('coat'),window.htColor('diagram-stroke'));
+  ctx.save();ctx.beginPath();ctx.arc(cx,cy,rad,0,Math.PI*2);ctx.arc(cx,cy,inner,0,Math.PI*2,true);ctx.clip();
+  ctx.strokeStyle=window.htColor('hatch');ctx.lineWidth=1.6;for(let x=cx-rad*2;x<cx+rad*2;x+=9){ctx.beginPath();ctx.moveTo(x,cy-rad);ctx.lineTo(x+rad*2,cy+rad);ctx.stroke()}ctx.restore()
+ }
+ circle(inner,window.htColor('core'),window.htColor('diagram-stroke'));
  const arrows=12,al=Math.max(9,Math.min(29,17*c.q/c.q0));
- for(let i=0;i<arrows;i++){const a=(i+.5)*Math.PI*2/arrows,rr=rad+7,x=cx+Math.cos(a)*rr,y=cy+Math.sin(a)*rr,ex=cx+Math.cos(a)*(rr+al),ey=cy+Math.sin(a)*(rr+al);ctx.strokeStyle=window.htColor('blue');ctx.fillStyle=window.htColor('blue');ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(ex,ey);ctx.stroke();ctx.beginPath();ctx.moveTo(ex,ey);ctx.lineTo(ex-6*Math.cos(a-.55),ey-6*Math.sin(a-.55));ctx.lineTo(ex-6*Math.cos(a+.55),ey-6*Math.sin(a+.55));ctx.closePath();ctx.fill()}
- ctx.strokeStyle=window.htColor('ink');ctx.fillStyle=window.htColor('ink');ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(cx+rad,cy);ctx.stroke();ctx.beginPath();ctx.arc(cx,cy,2.7,0,2*Math.PI);ctx.fill();ctx.font='600 12px system-ui';ctx.textAlign='center';ctx.fillText('rₒ = '+fmt(c.outer,0)+' mm',cx,Math.min(h-11,cy+rad+43));ctx.font='11px system-ui';ctx.fillStyle=window.htColor('muted');ctx.fillText('Radial proportions · auto-scaled view',cx,17);
+ for(let i=0;i<arrows;i++){const a=(i+.5)*Math.PI*2/arrows,rr=rad+7,x=cx+Math.cos(a)*rr,y=cy+Math.sin(a)*rr,ex=cx+Math.cos(a)*(rr+al),ey=cy+Math.sin(a)*(rr+al);ctx.strokeStyle=window.htColor('air');ctx.fillStyle=window.htColor('air');ctx.lineWidth=1.9;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(ex,ey);ctx.stroke();ctx.beginPath();ctx.moveTo(ex,ey);ctx.lineTo(ex-6*Math.cos(a-.55),ey-6*Math.sin(a-.55));ctx.lineTo(ex-6*Math.cos(a+.55),ey-6*Math.sin(a+.55));ctx.closePath();ctx.fill()}
+ ctx.strokeStyle=window.htColor('core-text');ctx.lineWidth=1.8;ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(cx+inner,cy);ctx.stroke();if(p.t>0){ctx.strokeStyle=window.htColor('hatch');ctx.beginPath();ctx.moveTo(cx+inner,cy);ctx.lineTo(cx+rad,cy);ctx.stroke()}ctx.fillStyle=window.htColor('core-text');ctx.beginPath();ctx.arc(cx,cy,2.7,0,2*Math.PI);ctx.fill();ctx.fillStyle=window.htColor('ink');ctx.font='600 12px system-ui';ctx.textAlign='center';ctx.fillText('rₒ = '+fmt(c.outer,0)+' mm',cx,Math.min(h-11,cy+rad+43));ctx.font='11px system-ui';ctx.fillStyle=window.htColor('muted');ctx.fillText('Radial proportions · auto-scaled view',cx,17);
 }
 function drawChart(p,c,full){
  const {ctx,w,h}=prepareCanvas('chart'),s=SC[state.active],max=state.mode==='explore'?100:s.max;
@@ -294,12 +371,18 @@ function drawChart(p,c,full){
  ctx.strokeStyle=window.htColor('graph-axis');ctx.beginPath();ctx.moveTo(m.l,m.t);ctx.lineTo(m.l,h-m.b);ctx.lineTo(w-m.r,h-m.b);ctx.stroke();
  for(let i=0;i<=4;i++){let t=max*i/4;ctx.fillStyle=window.htColor('muted');ctx.textAlign='center';ctx.fillText(fmt(t,Number.isInteger(t)?0:1),x(t),h-m.b+14)}
  ctx.textAlign='center';ctx.fillText('Insulation thickness (mm)',m.l+pw/2,h-4);ctx.save();ctx.translate(10,m.t+ph/2);ctx.rotate(-Math.PI/2);ctx.fillText("Heat loss (W/m)",0,0);ctx.restore();
- function horizontal(q,color){ctx.strokeStyle=color;ctx.setLineDash([5,4]);ctx.beginPath();ctx.moveTo(m.l,y(q));ctx.lineTo(w-m.r,y(q));ctx.stroke();ctx.setLineDash([])}
- horizontal(c.q0,window.htColor('graph-axis'));if(target!==null)horizontal(target,window.htColor('teal'));
- if(full){const be=PHYSICS.breakEven(p),markers=[{t:c.tc,color:window.htColor('blue')},{t:be===null?null:be-p.r,color:window.htColor('teal')}];for(let a of markers)if(a.t!==null&&a.t>=0&&a.t<=max){ctx.strokeStyle=a.color;ctx.setLineDash([3,4]);ctx.beginPath();ctx.moveTo(x(a.t),m.t);ctx.lineTo(x(a.t),h-m.b);ctx.stroke();ctx.setLineDash([])}
- ctx.strokeStyle=window.htColor('amber');ctx.lineWidth=2.6;ctx.beginPath();curve.forEach((a,i)=>i?ctx.lineTo(x(a.t),y(a.q)):ctx.moveTo(x(a.t),y(a.q)));ctx.stroke()}
- for(let a of trials){ctx.beginPath();ctx.fillStyle='#d69b58';ctx.arc(x(a.t),y(a.q),3.7,0,2*Math.PI);ctx.fill()}
- ctx.beginPath();ctx.arc(x(p.t),y(c.q),5.4,0,2*Math.PI);ctx.fillStyle=window.htColor('teal');ctx.fill();ctx.strokeStyle=window.htColor('surface');ctx.lineWidth=1.6;ctx.stroke();
+ function horizontal(q,color,dash){ctx.strokeStyle=color;ctx.lineWidth=2;ctx.setLineDash(dash);ctx.beginPath();ctx.moveTo(m.l,y(q));ctx.lineTo(w-m.r,y(q));ctx.stroke();ctx.setLineDash([])}
+ horizontal(c.q0,window.htColor('reference'),[7,4]);if(target!==null)horizontal(target,window.htColor('target'),[10,3,2,3]);
+ if(full){
+  const be=PHYSICS.breakEven(p),markers=[{t:c.tc,color:window.htColor('critical'),dash:[2,4],label:'C'},{t:be===null?null:be-p.r,color:window.htColor('breakeven'),dash:[9,4],label:'B'}];
+  for(let a of markers)if(a.t!==null&&a.t>=0&&a.t<=max){
+   ctx.strokeStyle=a.color;ctx.lineWidth=1.8;ctx.setLineDash(a.dash);ctx.beginPath();ctx.moveTo(x(a.t),m.t);ctx.lineTo(x(a.t),h-m.b);ctx.stroke();ctx.setLineDash([]);
+   ctx.fillStyle=a.color;ctx.font='bold 11px system-ui';ctx.textAlign='center';ctx.fillText(a.label,Math.max(m.l+6,Math.min(w-m.r-6,x(a.t))),11)
+  }
+  ctx.strokeStyle=window.htColor('curve');ctx.lineWidth=2.6;ctx.beginPath();curve.forEach((a,i)=>i?ctx.lineTo(x(a.t),y(a.q)):ctx.moveTo(x(a.t),y(a.q)));ctx.stroke()
+ }
+ for(let a of trials)window.htMark(ctx,x(a.t),y(a.q),'square',3.7,window.htColor('point'));
+ window.htMark(ctx,x(p.t),y(c.q),'circle',5.4,window.htColor('point'));
  if(!full&&!trials.length){ctx.fillStyle=window.htColor('muted');ctx.textAlign='center';ctx.font='12px system-ui';ctx.fillText('Commit a prediction to reveal your first point.',m.l+pw/2,m.t+ph*.54)}
 }
 function fullCurve(){return state.mode==='explore'||!!active().completion}
@@ -310,8 +393,17 @@ function renderOutputs(){
  $('tempReadout').innerHTML='<div class="temperature"></div><div class="row between"><small>Surface '+p.tb+' °C</small><small>Outer '+fmt(c.surface,1)+' °C</small><small>Air '+p.ta+' °C</small></div>';
  $('metrics').innerHTML='<div class="metric primarymetric"><small>Heat loss</small><strong>'+fmt(c.q)+' <span class="unit">W/m</span></strong><small>Bare reference '+fmt(c.q0)+' W/m</small></div><div class="metric"><small>Change from bare</small><strong style="color:'+(c.pct>0.1?'var(--amber)':c.pct<-.1?'var(--teal)':'var(--ink)')+'">'+(c.pct>0?'+':'')+fmt(c.pct,1)+'<span class="unit">%</span></strong><small>'+ (c.pct>0.1?'Higher heat loss':c.pct<-.1?'Lower heat loss':'Bare condition')+'</small></div>';
  const ins=100*c.ri/(c.ri+c.re);
- $('resistance').innerHTML='<div class="bar" aria-label="Resistance fractions"><span style="width:'+ins+'%;background:#d89a4c"></span><span style="width:'+(100-ins)+'%;background:#4b94c0"></span></div><div class="reslabels"><span class="inscol">Conduction '+fmt(c.ri,3)+'</span><span class="convcol">Convection '+fmt(c.re,3)+'</span></div><small>Total resistance: '+fmt(c.ri+c.re,3)+' m·K/W</small>';
- $('chartLegend').innerHTML='<span><i class="sw" style="background:var(--graph-axis)"></i>Bare reference</span><span><i class="sw" style="background:var(--teal)"></i>Tested point</span>'+(full?'<span><i class="sw" style="background:var(--amber)"></i>Model curve</span><span><i class="sw" style="background:var(--blue)"></i>Critical</span><span><i class="sw s-hot" style="background:var(--teal)"></i>Break-even</span>':'<span><i class="sw" style="background:#d69b58"></i>Past tests (same material)</span>')+(!exp&&state.active==='m2b'?'<span><i class="sw" style="background:var(--teal)"></i>20% target line</span>':'');
+ $('resistance').innerHTML='<div class="bar" aria-label="Resistance fractions"><span style="width:'+ins+'%;background:repeating-linear-gradient(135deg,var(--coat) 0 4px,var(--hatch) 4px 6px)"></span><span style="width:'+(100-ins)+'%;background:var(--air)"></span></div><div class="reslabels"><span class="inscol">Conduction '+fmt(c.ri,3)+' ('+fmt(ins,1)+'%)</span><span class="convcol">Convection '+fmt(c.re,3)+' ('+fmt(100-ins,1)+'%)'+'</span></div><small>Total resistance: '+fmt(c.ri+c.re,3)+' m·K/W</small>';
+ const key=(style,label)=>'<span><i class="chart-key '+style+'" aria-hidden="true"></i>'+label+'</span>';
+ const past=state.mode==='challenge'?active().attempts.filter(a=>a.p.k===p.k):[];
+ $('chartLegend').innerHTML=key('reference','Bare reference · dashed')+key('point','Current tested point · circle')+
+  (full?key('curve','Model curve · solid')+key('critical','C · Critical · dotted')+key('breakeven','B · Break-even · long dash'):'')+
+  (past.length?key('trial','Past tests · squares'):'')+(!exp&&state.active==='m2b'?key('target','20% target · dash-dot'):'');
+ const plotRows=[['Bare reference',0,c.q0],['Current design',p.t,c.q],...past.map(a=>['Past test',a.p.t,a.result.q])];
+ if(!exp&&state.active==='m2b')plotRows.push(['20% target','—',.8*c.q0]);
+ if(full){const max=exp?100:SC[state.active].max;for(let i=0;i<=10;i++){const t=max*i/10;plotRows.push(['Model sample',t,PHYSICS.calc({...p,t}).q])}}
+ $('plotData').innerHTML='<table><caption>Heat loss values (model sampled at 10% thickness intervals when revealed)</caption><thead><tr><th scope="col">Series</th><th scope="col">Thickness (mm)</th><th scope="col">Heat loss (W/m)</th></tr></thead><tbody>'+plotRows.map(([name,t,q])=>'<tr><td>'+name+'</td><td>'+ (typeof t==='number'?fmt(t,1):t)+'</td><td>'+fmt(q)+'</td></tr>').join('')+'</tbody></table>';
+
  if(full){const be=PHYSICS.breakEven(p),max=exp?100:SC[state.active].max;$('markerInfo').textContent='Theoretical critical radius '+fmt(c.rc,2)+' mm. '+(c.tc===null?'No positive critical thickness.':'Critical thickness '+fmt(c.tc,2)+' mm'+(c.tc>max?' (outside plot)':'')+'.')+' '+(be===null?'No nontrivial break-even radius.':'Break-even radius '+fmt(be,2)+' mm; thickness '+fmt(be-p.r,2)+' mm'+(be-p.r>max?' (outside plot)':'')+'.')}
  else $('markerInfo').textContent='Each committed test adds a point. The full model curve and analytical markers are revealed after successful submission.';
  const note=$('responseNote');note.className='resultnote '+(c.pct>.1?'warn':c.pct<-.1?'good':'');
@@ -334,7 +426,7 @@ function feedbackLast(){
  if(!last){el.className='feedback';el.textContent='Run your first experiment to receive feedback.';return}
  const correct=last.actual===last.prediction,delta=last.result.q-last.comparisonQ;
  el.className='feedback '+(correct?'good':'warn');
- el.innerHTML='<strong>'+(correct?'Prediction matches the model.':'Prediction and result differ — revise your explanation.')+'</strong>Heat loss changed from '+fmt(last.comparisonQ)+' to '+fmt(last.result.q)+' W/m ('+(delta>0?'+':'')+fmt(delta)+' W/m). Compare the total of both thermal resistances.';
+ el.innerHTML='<strong>'+(correct?'✓ Prediction matches the model.':'! Prediction and result differ — revise your explanation.')+'</strong>Heat loss changed from '+fmt(last.comparisonQ)+' to '+fmt(last.result.q)+' W/m ('+(delta>0?'+':'')+fmt(delta)+' W/m). Compare the total of both thermal resistances.';
 }
 function renderActions(){
  const exp=state.mode==='explore';$('challengeActions').hidden=exp;$('exploreNote').hidden=!exp;$('logPanel').hidden=exp;if(exp)return;
